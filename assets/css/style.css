@@ -5,8 +5,8 @@
 }
 
 :root {
-    --secondary-font: 'Manrope', sans-serif;
-    --primary-font: 'Source Serif 4', serif;
+    --secondary-font: 'Plus Jakarta Sans', sans-serif;
+    --primary-font: 'Literata', serif;
     --color-background: {{ .Site.Params.Colors.Light.Background }};
     --color-text: {{ .Site.Params.Colors.Light.Text }};
     --color-emph-1: {{ .Site.Params.Colors.Light.Primary }};
