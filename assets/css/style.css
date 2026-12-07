@@ -14,8 +14,8 @@
 }
 
 {{ $logoSvgTemplate := resources.Get "svg/nav-logo-template.svg" }}
-{{ $logoSvgLight := $logoSvgTemplate | resources.ExecuteAsTemplate "/img/nav-logo-light.svg" (dict "Primary" .Site.Params.Colors.Light.Primary "Secondary" .Site.Params.Colors.Light.Secondary) }}
-{{ $logoSvgDark := $logoSvgTemplate | resources.ExecuteAsTemplate "/img/nav-logo-dark.svg" (dict "Primary" .Site.Params.Colors.Dark.Primary "Secondary" .Site.Params.Colors.Dark.Secondary) }}
+{{ $logoSvgLight := $logoSvgTemplate | resources.ExecuteAsTemplate "/img/nav-logo-light.svg" (dict "Primary" .Site.Params.Colors.Light.Primary "Secondary" .Site.Params.Colors.Light.Secondary "Background" .Site.Params.Colors.Light.Background) }}
+{{ $logoSvgDark := $logoSvgTemplate | resources.ExecuteAsTemplate "/img/nav-logo-dark.svg" (dict "Primary" .Site.Params.Colors.Dark.Primary "Secondary" .Site.Params.Colors.Dark.Secondary "Background" .Site.Params.Colors.Dark.Background) }}
 
 html {
     font-size: 24px;
@@ -142,8 +142,8 @@ div.nav-logo {
     background-image: url("{{ $logoSvgLight.Permalink }}");
     background-position: center;
     background-size: contain;
-    width: 64px;
-    height: 64px;
+    width: 70px;
+    height: 70px;
 }
 
 article.post-preview:not(:first-child) {
@@ -408,8 +408,8 @@ div.pager {
     }
 
     div.nav-logo {
-        width: 48px;
-        height: 48px;
+        width: 52px;
+        height: 52px;
     }
 
     main {
