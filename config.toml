@@ -1,15 +1,16 @@
 baseURL = "https://utsavgupta.in/"
-languageCode = "en-us"
+locale = "en-us"
 title = "Utsav Gupta"
-paginate = 5
 pygmentsUseClasses = true
+
+[pagination]
+    pagerSize = 5
 
 [permalinks]
 	posts = "/blog/:slug/"
 
 [params]
     mainSections = ["posts"]
-    logo = "/img/logo.svg"
     author = "Utsav Gupta"
 
 [params.social]
