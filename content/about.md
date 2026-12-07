@@ -13,6 +13,7 @@ On the days I am not writing code one can find me pursuing my new found hobby of
 <div class="vspacer-2rem"></div>
 
 ##### Certifications
+- [Claude Certified Architect - Foundations](https://www.credly.com/badges/01146a34-ea56-4f8f-9c64-cafe721a375b/public_url)
 - [LFS158x: Introduction to Kubernetes](https://courses.edx.org/certificates/771d108e04ee423a8f27e69e43e5392d)
 - [Google Cloud Platform Fundamentals: Core Infrastructure](https://www.coursera.org/account/accomplishments/verify/S9RULTPCBRDB)
 - [Functional Program Design in Scala](https://www.coursera.org/account/accomplishments/verify/EZMFM4SG6FGD)
