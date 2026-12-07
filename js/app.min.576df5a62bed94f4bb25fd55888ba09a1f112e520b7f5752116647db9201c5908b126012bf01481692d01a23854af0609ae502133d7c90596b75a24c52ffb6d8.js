@@ -1,0 +1,1 @@
+const progressbar=document.querySelector("#progress-bar"),main=document.querySelector("main");function resizeProgressBar(){let t=main.getBoundingClientRect().top,e=t/(document.documentElement.clientHeight-main.getBoundingClientRect().height)*100;e<0&&(e=0),progressbar.style.width=e+"%"}window.addEventListener("scroll",resizeProgressBar)

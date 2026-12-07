@@ -1,25 +1,24 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>kubernetes on Utsav Gupta</title>
-    <link>https://utsavgupta.in/tags/kubernetes/</link>
-    <description>Recent content in kubernetes on Utsav Gupta</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>en-us</language>
-    <lastBuildDate>Wed, 29 Jul 2020 00:00:00 +0000</lastBuildDate>
-    
-	<atom:link href="https://utsavgupta.in/tags/kubernetes/index.xml" rel="self" type="application/rss+xml" />
-    
-    
-    <item>
-      <title>Installing a multinode Kubernetes cluster using kubeadm</title>
-      <link>https://utsavgupta.in/blog/installing-multinode-kubernetes-cluster-kubeadm/</link>
-      <pubDate>Wed, 29 Jul 2020 00:00:00 +0000</pubDate>
-      
-      <guid>https://utsavgupta.in/blog/installing-multinode-kubernetes-cluster-kubeadm/</guid>
-      <description>I have been playing around with Kubernetes in various settings for almost three years. Majority of it in production. Where the infrastructure was either setup and configured by experienced platform engineers, or it was hosted on Google as GKE clusters. My interaction with Kubernetes has been limited to mostly handling the deployments that I work on.
-Recently I decided to start learning Kubernetes at a greater depth. So what better place to start than installing and configuring a multi node cluster on my laptop?</description>
-    </item>
-    
-  </channel>
+	<channel>
+		<title>Kubernetes on Utsav Gupta</title>
+		<link>https://utsavgupta.in/tags/kubernetes/</link>
+		<description>Recent content in Kubernetes on Utsav Gupta</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 29 Jul 2020 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://utsavgupta.in/tags/kubernetes/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Installing a multinode Kubernetes cluster using kubeadm</title>
+				<link>https://utsavgupta.in/blog/installing-multinode-kubernetes-cluster-kubeadm/</link>
+				<pubDate>Wed, 29 Jul 2020 00:00:00 +0000</pubDate>
+				<guid>https://utsavgupta.in/blog/installing-multinode-kubernetes-cluster-kubeadm/</guid>
+				<description>&lt;p&gt;I have been playing around with Kubernetes in various settings for almost three years. Majority of it in production. Where the infrastructure was either setup and configured by experienced platform engineers, or it was hosted on Google as GKE clusters. My interaction with Kubernetes has been limited to mostly handling the deployments that I work on.&lt;/p&gt;&#xA;&lt;p&gt;Recently I decided to start learning Kubernetes at a greater depth. So what better place to start than installing and configuring a multi node cluster on my laptop? To be honest, it took me a few attempts to get things working. For that reason I decided to create this blog post documenting the process as a tutorial. If you too are curious about setting up a Kubernetes playground on your laptop or PC, read along.&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>

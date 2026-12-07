@@ -19,7 +19,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Fira+Mono&display=swap" rel="stylesheet"> 
 
-<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&family=Plus+Jakarta+Sans:wght@200..800&display=swap" rel="stylesheet">
 <link href="/css/fontawesome/css/all.min.css" rel="stylesheet">
 <link href="/favicon-32x32.png" rel="icon" type="image/png">
 
@@ -66,47 +66,47 @@
 <p>Let&rsquo;s start with creating the virtual machines.</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
-<pre class="chroma"><code><span class="lnt">1
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span><span class="lnt">2
 </span><span class="lnt">3
 </span></code></pre></td>
 <td class="lntd">
-<pre class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">createvm</span> <span class="p">-</span><span class="n">-name</span> <span class="n">k8smaster</span> <span class="p">-</span><span class="n">-ostype</span> <span class="n">Linux_64</span> <span class="p">-</span><span class="n">-register</span>
-<span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">createvm</span> <span class="p">-</span><span class="n">-name</span> <span class="n">k8snode1</span> <span class="p">-</span><span class="n">-ostype</span> <span class="n">Linux_64</span> <span class="p">-</span><span class="n">-register</span>
-<span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">createvm</span> <span class="p">-</span><span class="n">-name</span> <span class="n">k8snode2</span> <span class="p">-</span><span class="n">-ostype</span> <span class="n">Linux_64</span> <span class="p">-</span><span class="n">-register</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">createvm</span> <span class="p">-</span><span class="n">-name</span> <span class="n">k8smaster</span> <span class="p">-</span><span class="n">-ostype</span> <span class="n">Linux_64</span> <span class="p">-</span><span class="n">-register</span>
+</span></span><span class="line"><span class="cl"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">createvm</span> <span class="p">-</span><span class="n">-name</span> <span class="n">k8snode1</span> <span class="p">-</span><span class="n">-ostype</span> <span class="n">Linux_64</span> <span class="p">-</span><span class="n">-register</span>
+</span></span><span class="line"><span class="cl"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">createvm</span> <span class="p">-</span><span class="n">-name</span> <span class="n">k8snode2</span> <span class="p">-</span><span class="n">-ostype</span> <span class="n">Linux_64</span> <span class="p">-</span><span class="n">-register</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>Each worker node will be allocated 1 cpu, 2 GB memory, and 12 MB video memory. The master will get 2 cpus and the other allocations remain unchanged.</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
-<pre class="chroma"><code><span class="lnt">1
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span><span class="lnt">2
 </span><span class="lnt">3
 </span></code></pre></td>
 <td class="lntd">
-<pre class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">modifyvm</span> <span class="n">k8smaster</span> <span class="p">-</span><span class="n">-cpus</span> <span class="n">2</span> <span class="p">-</span><span class="n">-memory</span> <span class="n">2048</span> <span class="p">-</span><span class="n">-vram</span> <span class="n">12</span>
-<span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">modifyvm</span> <span class="n">k8snode1</span> <span class="p">-</span><span class="n">-cpus</span> <span class="n">1</span> <span class="p">-</span><span class="n">-memory</span> <span class="n">2048</span> <span class="p">-</span><span class="n">-vram</span> <span class="n">12</span>
-<span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">modifyvm</span> <span class="n">k8snode2</span> <span class="p">-</span><span class="n">-cpus</span> <span class="n">1</span> <span class="p">-</span><span class="n">-memory</span> <span class="n">2048</span> <span class="p">-</span><span class="n">-vram</span> <span class="n">12</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">modifyvm</span> <span class="n">k8smaster</span> <span class="p">-</span><span class="n">-cpus</span> <span class="mf">2</span> <span class="p">-</span><span class="n">-memory</span> <span class="mf">2048</span> <span class="p">-</span><span class="n">-vram</span> <span class="mf">12</span>
+</span></span><span class="line"><span class="cl"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">modifyvm</span> <span class="n">k8snode1</span> <span class="p">-</span><span class="n">-cpus</span> <span class="mf">1</span> <span class="p">-</span><span class="n">-memory</span> <span class="mf">2048</span> <span class="p">-</span><span class="n">-vram</span> <span class="mf">12</span>
+</span></span><span class="line"><span class="cl"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">modifyvm</span> <span class="n">k8snode2</span> <span class="p">-</span><span class="n">-cpus</span> <span class="mf">1</span> <span class="p">-</span><span class="n">-memory</span> <span class="mf">2048</span> <span class="p">-</span><span class="n">-vram</span> <span class="mf">12</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>Next we need to create virtual disks that will be used for secondary storage by our virtual machines. We wil create three dynamic storage disks 10 GB each.</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
-<pre class="chroma"><code><span class="lnt">1
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span><span class="lnt">2
 </span><span class="lnt">3
 </span></code></pre></td>
 <td class="lntd">
-<pre class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">createhd</span> <span class="p">-</span><span class="n">-filename</span> <span class="s1">&#39;D:\Virtual Machines\k8smaster.vdi&#39;</span> <span class="p">-</span><span class="n">-size</span> <span class="n">10240</span> <span class="p">-</span><span class="n">-variant</span> <span class="n">Standard</span>
-<span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">createhd</span> <span class="p">-</span><span class="n">-filename</span> <span class="s1">&#39;D:\Virtual Machines\k8snode1.vdi&#39;</span> <span class="p">-</span><span class="n">-size</span> <span class="n">10240</span> <span class="p">-</span><span class="n">-variant</span> <span class="n">Standard</span>
-<span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">createhd</span> <span class="p">-</span><span class="n">-filename</span> <span class="s1">&#39;D:\Virtual Machines\k8snode2.vdi&#39;</span> <span class="p">-</span><span class="n">-size</span> <span class="n">10240</span> <span class="p">-</span><span class="n">-variant</span> <span class="n">Standard</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">createhd</span> <span class="p">-</span><span class="n">-filename</span> <span class="s1">&#39;D:\Virtual Machines\k8smaster.vdi&#39;</span> <span class="p">-</span><span class="n">-size</span> <span class="mf">10240</span> <span class="p">-</span><span class="n">-variant</span> <span class="n">Standard</span>
+</span></span><span class="line"><span class="cl"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">createhd</span> <span class="p">-</span><span class="n">-filename</span> <span class="s1">&#39;D:\Virtual Machines\k8snode1.vdi&#39;</span> <span class="p">-</span><span class="n">-size</span> <span class="mf">10240</span> <span class="p">-</span><span class="n">-variant</span> <span class="n">Standard</span>
+</span></span><span class="line"><span class="cl"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">createhd</span> <span class="p">-</span><span class="n">-filename</span> <span class="s1">&#39;D:\Virtual Machines\k8snode2.vdi&#39;</span> <span class="p">-</span><span class="n">-size</span> <span class="mf">10240</span> <span class="p">-</span><span class="n">-variant</span> <span class="n">Standard</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>Before proceeding make sure to download the Debain installation image from <a href="https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-10.4.0-amd64-netinst.iso">here</a>.</p>
 <p>Once you have downloaded the image on system, we can go ahead and configure the virtual machines to use the Debian disk image and the newly created virtual hard disk.</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
-<pre class="chroma"><code><span class="lnt"> 1
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
 </span><span class="lnt"> 2
 </span><span class="lnt"> 3
 </span><span class="lnt"> 4
@@ -125,30 +125,30 @@
 </span><span class="lnt">17
 </span></code></pre></td>
 <td class="lntd">
-<pre class="chroma"><code class="language-powershell" data-lang="powershell"><span class="c"># configure the master vm</span>
-<span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">storagectl</span> <span class="n">k8smaster</span>  <span class="p">-</span><span class="n">-name</span> <span class="s2">&#34;SATA Controller&#34;</span> <span class="p">-</span><span class="n">-add</span> <span class="n">sata</span> <span class="p">-</span><span class="n">-bootable</span> <span class="n">on</span>
-<span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">storagectl</span> <span class="n">k8smaster</span>  <span class="p">-</span><span class="n">-name</span> <span class="s2">&#34;IDE Controller&#34;</span> <span class="p">-</span><span class="n">-add</span> <span class="n">ide</span>
-<span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">storageattach</span> <span class="n">k8smaster</span> <span class="p">-</span><span class="n">-storagectl</span> <span class="s2">&#34;SATA Controller&#34;</span> <span class="p">-</span><span class="n">-port</span> <span class="n">0</span> <span class="p">-</span><span class="n">-device</span> <span class="n">0</span> <span class="p">-</span><span class="n">-type</span> <span class="n">hdd</span> <span class="p">-</span><span class="n">-medium</span> <span class="s2">&#34;D:\Virtual Machines\k8smaster.vdi&#34;</span>
-<span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">storageattach</span> <span class="n">k8smaster</span> <span class="p">-</span><span class="n">-storagectl</span> <span class="s2">&#34;IDE Controller&#34;</span> <span class="p">-</span><span class="n">-port</span> <span class="n">0</span> <span class="p">-</span><span class="n">-device</span> <span class="n">0</span> <span class="p">-</span><span class="n">-type</span> <span class="n">dvddrive</span> <span class="p">-</span><span class="n">-medium</span> <span class="s2">&#34;D:\Downloads\debian-10.4.0-amd64-netinst.iso&#34;</span>
-
-<span class="c"># configure node1 vm</span>
-<span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">storagectl</span> <span class="n">k8snode1</span>  <span class="p">-</span><span class="n">-name</span> <span class="s2">&#34;SATA Controller&#34;</span> <span class="p">-</span><span class="n">-add</span> <span class="n">sata</span> <span class="p">-</span><span class="n">-bootable</span> <span class="n">on</span>
-<span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">storagectl</span> <span class="n">k8snode1</span>  <span class="p">-</span><span class="n">-name</span> <span class="s2">&#34;IDE Controller&#34;</span> <span class="p">-</span><span class="n">-add</span> <span class="n">ide</span>
-<span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">storageattach</span> <span class="n">k8snode1</span> <span class="p">-</span><span class="n">-storagectl</span> <span class="s2">&#34;SATA Controller&#34;</span> <span class="p">-</span><span class="n">-port</span> <span class="n">0</span> <span class="p">-</span><span class="n">-device</span> <span class="n">0</span> <span class="p">-</span><span class="n">-type</span> <span class="n">hdd</span> <span class="p">-</span><span class="n">-medium</span> <span class="s2">&#34;D:\Virtual Machines\k8snode1.vdi&#34;</span>
-<span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">storageattach</span> <span class="n">k8snode1</span> <span class="p">-</span><span class="n">-storagectl</span> <span class="s2">&#34;IDE Controller&#34;</span> <span class="p">-</span><span class="n">-port</span> <span class="n">0</span> <span class="p">-</span><span class="n">-device</span> <span class="n">0</span> <span class="p">-</span><span class="n">-type</span> <span class="n">dvddrive</span> <span class="p">-</span><span class="n">-medium</span> <span class="s2">&#34;D:\Downloads\debian-10.4.0-amd64-netinst.iso&#34;</span>
-
-<span class="c"># configure node2 vm</span>
-<span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">storagectl</span> <span class="n">k8snode2</span>  <span class="p">-</span><span class="n">-name</span> <span class="s2">&#34;SATA Controller&#34;</span> <span class="p">-</span><span class="n">-add</span> <span class="n">sata</span> <span class="p">-</span><span class="n">-bootable</span> <span class="n">on</span>
-<span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">storagectl</span> <span class="n">k8snode2</span>  <span class="p">-</span><span class="n">-name</span> <span class="s2">&#34;IDE Controller&#34;</span> <span class="p">-</span><span class="n">-add</span> <span class="n">ide</span>
-<span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">storageattach</span> <span class="n">k8snode2</span> <span class="p">-</span><span class="n">-storagectl</span> <span class="s2">&#34;SATA Controller&#34;</span> <span class="p">-</span><span class="n">-port</span> <span class="n">0</span> <span class="p">-</span><span class="n">-device</span> <span class="n">0</span> <span class="p">-</span><span class="n">-type</span> <span class="n">hdd</span> <span class="p">-</span><span class="n">-medium</span> <span class="s2">&#34;D:\Virtual Machines\k8snode2.vdi&#34;</span>
-<span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">storageattach</span> <span class="n">k8snode2</span> <span class="p">-</span><span class="n">-storagectl</span> <span class="s2">&#34;IDE Controller&#34;</span> <span class="p">-</span><span class="n">-port</span> <span class="n">0</span> <span class="p">-</span><span class="n">-device</span> <span class="n">0</span> <span class="p">-</span><span class="n">-type</span> <span class="n">dvddrive</span> <span class="p">-</span><span class="n">-medium</span> <span class="s2">&#34;D:\Downloads\debian-10.4.0-amd64-netinst.iso&#34;</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="c"># configure the master vm</span>
+</span></span><span class="line"><span class="cl"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">storagectl</span> <span class="n">k8smaster</span>  <span class="p">-</span><span class="n">-name</span> <span class="s2">&#34;SATA Controller&#34;</span> <span class="p">-</span><span class="n">-add</span> <span class="n">sata</span> <span class="p">-</span><span class="n">-bootable</span> <span class="n">on</span>
+</span></span><span class="line"><span class="cl"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">storagectl</span> <span class="n">k8smaster</span>  <span class="p">-</span><span class="n">-name</span> <span class="s2">&#34;IDE Controller&#34;</span> <span class="p">-</span><span class="n">-add</span> <span class="n">ide</span>
+</span></span><span class="line"><span class="cl"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">storageattach</span> <span class="n">k8smaster</span> <span class="p">-</span><span class="n">-storagectl</span> <span class="s2">&#34;SATA Controller&#34;</span> <span class="p">-</span><span class="n">-port</span> <span class="mf">0</span> <span class="p">-</span><span class="n">-device</span> <span class="mf">0</span> <span class="p">-</span><span class="n">-type</span> <span class="n">hdd</span> <span class="p">-</span><span class="n">-medium</span> <span class="s2">&#34;D:\Virtual Machines\k8smaster.vdi&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">storageattach</span> <span class="n">k8smaster</span> <span class="p">-</span><span class="n">-storagectl</span> <span class="s2">&#34;IDE Controller&#34;</span> <span class="p">-</span><span class="n">-port</span> <span class="mf">0</span> <span class="p">-</span><span class="n">-device</span> <span class="mf">0</span> <span class="p">-</span><span class="n">-type</span> <span class="n">dvddrive</span> <span class="p">-</span><span class="n">-medium</span> <span class="s2">&#34;D:\Downloads\debian-10.4.0-amd64-netinst.iso&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c"># configure node1 vm</span>
+</span></span><span class="line"><span class="cl"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">storagectl</span> <span class="n">k8snode1</span>  <span class="p">-</span><span class="n">-name</span> <span class="s2">&#34;SATA Controller&#34;</span> <span class="p">-</span><span class="n">-add</span> <span class="n">sata</span> <span class="p">-</span><span class="n">-bootable</span> <span class="n">on</span>
+</span></span><span class="line"><span class="cl"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">storagectl</span> <span class="n">k8snode1</span>  <span class="p">-</span><span class="n">-name</span> <span class="s2">&#34;IDE Controller&#34;</span> <span class="p">-</span><span class="n">-add</span> <span class="n">ide</span>
+</span></span><span class="line"><span class="cl"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">storageattach</span> <span class="n">k8snode1</span> <span class="p">-</span><span class="n">-storagectl</span> <span class="s2">&#34;SATA Controller&#34;</span> <span class="p">-</span><span class="n">-port</span> <span class="mf">0</span> <span class="p">-</span><span class="n">-device</span> <span class="mf">0</span> <span class="p">-</span><span class="n">-type</span> <span class="n">hdd</span> <span class="p">-</span><span class="n">-medium</span> <span class="s2">&#34;D:\Virtual Machines\k8snode1.vdi&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">storageattach</span> <span class="n">k8snode1</span> <span class="p">-</span><span class="n">-storagectl</span> <span class="s2">&#34;IDE Controller&#34;</span> <span class="p">-</span><span class="n">-port</span> <span class="mf">0</span> <span class="p">-</span><span class="n">-device</span> <span class="mf">0</span> <span class="p">-</span><span class="n">-type</span> <span class="n">dvddrive</span> <span class="p">-</span><span class="n">-medium</span> <span class="s2">&#34;D:\Downloads\debian-10.4.0-amd64-netinst.iso&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c"># configure node2 vm</span>
+</span></span><span class="line"><span class="cl"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">storagectl</span> <span class="n">k8snode2</span>  <span class="p">-</span><span class="n">-name</span> <span class="s2">&#34;SATA Controller&#34;</span> <span class="p">-</span><span class="n">-add</span> <span class="n">sata</span> <span class="p">-</span><span class="n">-bootable</span> <span class="n">on</span>
+</span></span><span class="line"><span class="cl"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">storagectl</span> <span class="n">k8snode2</span>  <span class="p">-</span><span class="n">-name</span> <span class="s2">&#34;IDE Controller&#34;</span> <span class="p">-</span><span class="n">-add</span> <span class="n">ide</span>
+</span></span><span class="line"><span class="cl"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">storageattach</span> <span class="n">k8snode2</span> <span class="p">-</span><span class="n">-storagectl</span> <span class="s2">&#34;SATA Controller&#34;</span> <span class="p">-</span><span class="n">-port</span> <span class="mf">0</span> <span class="p">-</span><span class="n">-device</span> <span class="mf">0</span> <span class="p">-</span><span class="n">-type</span> <span class="n">hdd</span> <span class="p">-</span><span class="n">-medium</span> <span class="s2">&#34;D:\Virtual Machines\k8snode2.vdi&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">storageattach</span> <span class="n">k8snode2</span> <span class="p">-</span><span class="n">-storagectl</span> <span class="s2">&#34;IDE Controller&#34;</span> <span class="p">-</span><span class="n">-port</span> <span class="mf">0</span> <span class="p">-</span><span class="n">-device</span> <span class="mf">0</span> <span class="p">-</span><span class="n">-type</span> <span class="n">dvddrive</span> <span class="p">-</span><span class="n">-medium</span> <span class="s2">&#34;D:\Downloads\debian-10.4.0-amd64-netinst.iso&#34;</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>That leaves us only with the network configuration. When you create a new virtual machine on VirtualBox, by default nic1 is configured to use a NAT adapter. You can verify this by running <code>VBoxManage showvminfo &lt;vmname&gt; | grep &quot;NIC 1&quot;</code>.</p>
 <p>The last step in our setup is to configure the host only interface for internal communication. Before we do so, we need to decide the ip ranges for the network. We can use the IP range <code>10.10.0.1/16</code> on this network interface. The master and the two worker vms can be assigned IPs <code>10.10.0.2</code>, <code>10.10.0.3</code>, and <code>10.10.0.4</code> respectively. We also need to define a subnet for our pods. For which we can use <code>10.10.128.1/17</code>. This subnet will be required later when we configure the CNI.</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
-<pre class="chroma"><code><span class="lnt"> 1
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
 </span><span class="lnt"> 2
 </span><span class="lnt"> 3
 </span><span class="lnt"> 4
@@ -161,32 +161,32 @@
 </span><span class="lnt">11
 </span></code></pre></td>
 <td class="lntd">
-<pre class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">hostonlyif</span> <span class="n">create</span>
-<span class="p">...</span>
-<span class="n">Interface</span> <span class="s1">&#39;VirtualBox Host-Only Ethernet Adapter #5&#39;</span> <span class="n">was</span> <span class="n">successfully</span> <span class="n">created</span>
-<span class="p">...</span>
-
-<span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">hostonlyif</span> <span class="n">ipconfig</span> <span class="s2">&#34;VirtualBox Host-Only Ethernet Adapter #5&#34;</span> <span class="p">-</span><span class="n">-ip</span> <span class="n">10</span><span class="p">.</span><span class="n">10</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span> <span class="p">-</span><span class="n">-netmask</span> <span class="n">255</span><span class="p">.</span><span class="n">255</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span>
-
-<span class="c"># configure the vms to use the nic</span>
-<span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">modifyvm</span> <span class="n">k8smaster</span> <span class="p">-</span><span class="n">-nic2</span> <span class="n">hostonly</span> <span class="p">-</span><span class="n">-hostonlyadapter1</span> <span class="s2">&#34;VirtualBox Host-Only Ethernet Adapter #5&#34;</span>
-<span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">modifyvm</span> <span class="n">k8snode1</span> <span class="p">-</span><span class="n">-nic2</span> <span class="n">hostonly</span> <span class="p">-</span><span class="n">-hostonlyadapter1</span> <span class="s2">&#34;VirtualBox Host-Only Ethernet Adapter #5&#34;</span>
-<span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">modifyvm</span> <span class="n">k8snode2</span> <span class="p">-</span><span class="n">-nic2</span> <span class="n">hostonly</span> <span class="p">-</span><span class="n">-hostonlyadapter1</span> <span class="s2">&#34;VirtualBox Host-Only Ethernet Adapter #5&#34;</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">hostonlyif</span> <span class="n">create</span>
+</span></span><span class="line"><span class="cl"><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="n">Interface</span> <span class="s1">&#39;VirtualBox Host-Only Ethernet Adapter #5&#39;</span> <span class="n">was</span> <span class="n">successfully</span> <span class="n">created</span>
+</span></span><span class="line"><span class="cl"><span class="p">...</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">hostonlyif</span> <span class="n">ipconfig</span> <span class="s2">&#34;VirtualBox Host-Only Ethernet Adapter #5&#34;</span> <span class="p">-</span><span class="n">-ip</span> <span class="mf">10.10</span><span class="p">.</span><span class="py">0</span><span class="p">.</span><span class="py">1</span> <span class="p">-</span><span class="n">-netmask</span> <span class="mf">255.255</span><span class="p">.</span><span class="py">0</span><span class="p">.</span><span class="py">0</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c"># configure the vms to use the nic</span>
+</span></span><span class="line"><span class="cl"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">modifyvm</span> <span class="n">k8smaster</span> <span class="p">-</span><span class="n">-nic2</span> <span class="n">hostonly</span> <span class="p">-</span><span class="n">-hostonlyadapter1</span> <span class="s2">&#34;VirtualBox Host-Only Ethernet Adapter #5&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">modifyvm</span> <span class="n">k8snode1</span> <span class="p">-</span><span class="n">-nic2</span> <span class="n">hostonly</span> <span class="p">-</span><span class="n">-hostonlyadapter1</span> <span class="s2">&#34;VirtualBox Host-Only Ethernet Adapter #5&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">modifyvm</span> <span class="n">k8snode2</span> <span class="p">-</span><span class="n">-nic2</span> <span class="n">hostonly</span> <span class="p">-</span><span class="n">-hostonlyadapter1</span> <span class="s2">&#34;VirtualBox Host-Only Ethernet Adapter #5&#34;</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h3 id="installing-and-configuring-the-operating-system">Installing and configuring the operating system</h3>
 <p>We are now ready to install the operating system on our virtual machines. Fire up the vms with the following commands.</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
-<pre class="chroma"><code><span class="lnt">1
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span><span class="lnt">2
 </span><span class="lnt">3
 </span></code></pre></td>
 <td class="lntd">
-<pre class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">startvm</span> <span class="n">k8smaster</span>
-<span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">startvm</span> <span class="n">k8snode1</span>
-<span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">startvm</span> <span class="n">k8snode2</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">startvm</span> <span class="n">k8smaster</span>
+</span></span><span class="line"><span class="cl"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">startvm</span> <span class="n">k8snode1</span>
+</span></span><span class="line"><span class="cl"><span class="n">PS</span><span class="p">&gt;</span> <span class="n">VBoxManage</span> <span class="n">startvm</span> <span class="n">k8snode2</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>Select the second option from the list, <strong>Install</strong>.</p>
 <p>Choose your preferred language and location settings.</p>
@@ -200,39 +200,39 @@
 <p>Congratulations! You have successfully installed Debian on all three virtual machines. Login to the machines with root credentials to install a few utilities that will be required to complete the setup.</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
-<pre class="chroma"><code><span class="lnt">1
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span><span class="lnt">2
 </span><span class="lnt">3
 </span><span class="lnt">4
 </span></code></pre></td>
 <td class="lntd">
-<pre class="chroma"><code class="language-bash" data-lang="bash">root@&lt;vm-hostname&gt;:~$ apt-get update <span class="o">&amp;&amp;</span> apt-get install -y sudo curl gnupg net-tools
-
-<span class="c1"># add your user to the list of sudoers</span>
-root@&lt;vm-hostname&gt;:~$ usermod -aG sudo &lt;username&gt;
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">root@&lt;vm-hostname&gt;:~$ apt-get update <span class="o">&amp;&amp;</span> apt-get install -y sudo curl gnupg net-tools
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># add your user to the list of sudoers</span>
+</span></span><span class="line"><span class="cl">root@&lt;vm-hostname&gt;:~$ usermod -aG sudo &lt;username&gt;
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>We are left with making the machines acquire IPs on the host only interface. For this we will have to make the following entries to <code>/etc/network/interfaces</code>.</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
-<pre class="chroma"><code><span class="lnt">1
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span><span class="lnt">2
 </span><span class="lnt">3
 </span><span class="lnt">4
 </span><span class="lnt">5
 </span></code></pre></td>
 <td class="lntd">
-<pre class="chroma"><code class="language-bash" data-lang="bash">auto enp0s8
-iface enp0s8 inet static
-address 10.10.0.X <span class="c1"># where X=2 for k8smaster, 3 for k8snode1, and 4 for k8snode2</span>
-network 10.10.0.1
-netmask 255.255.0.0
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">auto enp0s8
+</span></span><span class="line"><span class="cl">iface enp0s8 inet static
+</span></span><span class="line"><span class="cl">address 10.10.0.X <span class="c1"># where X=2 for k8smaster, 3 for k8snode1, and 4 for k8snode2</span>
+</span></span><span class="line"><span class="cl">network 10.10.0.1
+</span></span><span class="line"><span class="cl">netmask 255.255.0.0
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>You can now restart your networking services and verify the changes using <code>ifconfig</code>.</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
-<pre class="chroma"><code><span class="lnt"> 1
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
 </span><span class="lnt"> 2
 </span><span class="lnt"> 3
 </span><span class="lnt"> 4
@@ -246,26 +246,26 @@ netmask 255.255.0.0
 </span><span class="lnt">12
 </span></code></pre></td>
 <td class="lntd">
-<pre class="chroma"><code class="language-bash" data-lang="bash">root@&lt;vm-hostname&gt;:~$ systemctl restart networking
-root@&lt;vm-hostname&gt;:~$ ifconfig
-...
-enp0s8: <span class="nv">flags</span><span class="o">=</span>4163&lt;UP,BROADCAST,RUNNING,MULTICAST&gt;  mtu <span class="m">1500</span>
-        inet 10.10.0.X  netmask 255.255.0.0  broadcast 10.10.255.255
-        inet6 ...  prefixlen <span class="m">64</span>  scopeid 0x20&lt;link&gt;
-        ether ...  txqueuelen <span class="m">1000</span>  <span class="o">(</span>Ethernet<span class="o">)</span>
-        RX packets <span class="m">119</span>  bytes <span class="m">11191</span> <span class="o">(</span>10.9 KiB<span class="o">)</span>
-        RX errors <span class="m">0</span>  dropped <span class="m">0</span>  overruns <span class="m">0</span>  frame <span class="m">0</span>
-        TX packets <span class="m">98</span>  bytes <span class="m">11925</span> <span class="o">(</span>11.6 KiB<span class="o">)</span>
-        TX errors <span class="m">0</span>  dropped <span class="m">0</span> overruns <span class="m">0</span>  carrier <span class="m">0</span>  collisions <span class="m">0</span>
-...
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">root@&lt;vm-hostname&gt;:~$ systemctl restart networking
+</span></span><span class="line"><span class="cl">root@&lt;vm-hostname&gt;:~$ ifconfig
+</span></span><span class="line"><span class="cl">...
+</span></span><span class="line"><span class="cl">enp0s8: <span class="nv">flags</span><span class="o">=</span>4163&lt;UP,BROADCAST,RUNNING,MULTICAST&gt;  mtu <span class="m">1500</span>
+</span></span><span class="line"><span class="cl">        inet 10.10.0.X  netmask 255.255.0.0  broadcast 10.10.255.255
+</span></span><span class="line"><span class="cl">        inet6 ...  prefixlen <span class="m">64</span>  scopeid 0x20&lt;link&gt;
+</span></span><span class="line"><span class="cl">        ether ...  txqueuelen <span class="m">1000</span>  <span class="o">(</span>Ethernet<span class="o">)</span>
+</span></span><span class="line"><span class="cl">        RX packets <span class="m">119</span>  bytes <span class="m">11191</span> <span class="o">(</span>10.9 KiB<span class="o">)</span>
+</span></span><span class="line"><span class="cl">        RX errors <span class="m">0</span>  dropped <span class="m">0</span>  overruns <span class="m">0</span>  frame <span class="m">0</span>
+</span></span><span class="line"><span class="cl">        TX packets <span class="m">98</span>  bytes <span class="m">11925</span> <span class="o">(</span>11.6 KiB<span class="o">)</span>
+</span></span><span class="line"><span class="cl">        TX errors <span class="m">0</span>  dropped <span class="m">0</span> overruns <span class="m">0</span>  carrier <span class="m">0</span>  collisions <span class="m">0</span>
+</span></span><span class="line"><span class="cl">...
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>That completes the setup of the environment. We can now focus on installing Docker and Kubernetes. You can now reboot all three virtual machines and login into them using SSH from your host terminal.</p>
 <h3 id="installing-docker-and-kubernetes">Installing Docker and Kubernetes</h3>
 <p>We will be installing both pieces of software from their official repositories.</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
-<pre class="chroma"><code><span class="lnt"> 1
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
 </span><span class="lnt"> 2
 </span><span class="lnt"> 3
 </span><span class="lnt"> 4
@@ -281,37 +281,37 @@ enp0s8: <span class="nv">flags</span><span class="o">=</span>4163&lt;UP,BROADCAS
 </span><span class="lnt">14
 </span></code></pre></td>
 <td class="lntd">
-<pre class="chroma"><code class="language-bash" data-lang="bash"><span class="c1"># download and add gpg keys</span>
-&lt;user&gt;@&lt;vm-hostname&gt;~$ curl -fsSL https://download.docker.com/linux/debian/gpg <span class="p">|</span> sudo apt-key add -
-&lt;user&gt;@&lt;vm-hostname&gt;~$ curl -fsSL https://packages.cloud.google.com/apt/doc/apt-key.gpg <span class="p">|</span> sudo apt-key add -
-
-<span class="c1"># add repository details to the list of apt sources</span>
-&lt;user&gt;@&lt;vm-hostname&gt;~$ cat <span class="s">&lt;&lt;EOF | sudo tee /etc/apt/sources.list.d/docker.list
-</span><span class="s">deb [arch=amd64] https://download.docker.com/linux/debian buster stable
-</span><span class="s">EOF</span>
-&lt;user&gt;@&lt;vm-hostname&gt;~$ cat <span class="s">&lt;&lt;EOF | sudo tee /etc/apt/sources.list.d/k8s.list
-</span><span class="s">deb [arch=amd64] https://apt.kubernetes.io/ kubernetes-xenial main
-</span><span class="s">EOF</span>
-
-<span class="c1"># install docker and kubernetes</span>
-&lt;user&gt;@&lt;vm-hostname&gt;~$ sudo apt-get update <span class="o">&amp;&amp;</span> sudo apt-get install -y docker-ce docker-ce-cli containerd.io kubeadm kubectl kubelet
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># download and add gpg keys</span>
+</span></span><span class="line"><span class="cl">&lt;user&gt;@&lt;vm-hostname&gt;~$ curl -fsSL https://download.docker.com/linux/debian/gpg <span class="p">|</span> sudo apt-key add -
+</span></span><span class="line"><span class="cl">&lt;user&gt;@&lt;vm-hostname&gt;~$ curl -fsSL https://packages.cloud.google.com/apt/doc/apt-key.gpg <span class="p">|</span> sudo apt-key add -
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># add repository details to the list of apt sources</span>
+</span></span><span class="line"><span class="cl">&lt;user&gt;@&lt;vm-hostname&gt;~$ cat <span class="s">&lt;&lt;EOF | sudo tee /etc/apt/sources.list.d/docker.list
+</span></span></span><span class="line"><span class="cl"><span class="s">deb [arch=amd64] https://download.docker.com/linux/debian buster stable
+</span></span></span><span class="line"><span class="cl"><span class="s">EOF</span>
+</span></span><span class="line"><span class="cl">&lt;user&gt;@&lt;vm-hostname&gt;~$ cat <span class="s">&lt;&lt;EOF | sudo tee /etc/apt/sources.list.d/k8s.list
+</span></span></span><span class="line"><span class="cl"><span class="s">deb [arch=amd64] https://apt.kubernetes.io/ kubernetes-xenial main
+</span></span></span><span class="line"><span class="cl"><span class="s">EOF</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># install docker and kubernetes</span>
+</span></span><span class="line"><span class="cl">&lt;user&gt;@&lt;vm-hostname&gt;~$ sudo apt-get update <span class="o">&amp;&amp;</span> sudo apt-get install -y docker-ce docker-ce-cli containerd.io kubeadm kubectl kubelet
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h3 id="bootstrapping-the-cluster">Bootstrapping the cluster</h3>
 <p>Now our virtual machines are ready to be bootstrapped with kubeadm. First, we need to set up the control plane on the k8smaster virtual machine. Then we will make the other two vms join the cluster as workers.</p>
 <p>In case you have not disabled swap already, you can do it now with the following command.</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
-<pre class="chroma"><code><span class="lnt">1
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre class="chroma"><code class="language-bash" data-lang="bash">&lt;user&gt;@&lt;vm-hostname&gt;~$ sudo swapoff -a
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">&lt;user&gt;@&lt;vm-hostname&gt;~$ sudo swapoff -a
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>We will execute <code>kubeadm init</code> to create the control plane on the k8smaster after which we shall install <code>calico</code> as our CNI.</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
-<pre class="chroma"><code><span class="lnt"> 1
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
 </span><span class="lnt"> 2
 </span><span class="lnt"> 3
 </span><span class="lnt"> 4
@@ -326,35 +326,35 @@ enp0s8: <span class="nv">flags</span><span class="o">=</span>4163&lt;UP,BROADCAS
 </span><span class="lnt">13
 </span></code></pre></td>
 <td class="lntd">
-<pre class="chroma"><code class="language-bash" data-lang="bash">&lt;user&gt;@k8smaster~$ sudo kubeadm init --apiserver-advertise-address<span class="o">=</span>10.10.0.2 --pod-network-cidr<span class="o">=</span>10.10.128.1/17
-...
-
-To start using your cluster, you need to run the following as a regular user:
-
-  mkdir -p <span class="nv">$HOME</span>/.kube
-  sudo cp -i /etc/kubernetes/admin.conf <span class="nv">$HOME</span>/.kube/config
-  sudo chown <span class="k">$(</span>id -u<span class="k">)</span>:<span class="k">$(</span>id -g<span class="k">)</span> <span class="nv">$HOME</span>/.kube/config
-
-Then you can join any number of worker nodes by running the following on each as root:
-
-kubeadm join 10.10.0.2:6443 --token 8rgorl.4h52rlf8rau2jxq7 <span class="se">\
-</span><span class="se"></span>    --discovery-token-ca-cert-hash sha256:39fa02d151ad3d1ded96956060663ca893ece4cc0e1212b58ae1c417afd30c1d
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">&lt;user&gt;@k8smaster~$ sudo kubeadm init --apiserver-advertise-address<span class="o">=</span>10.10.0.2 --pod-network-cidr<span class="o">=</span>10.10.128.1/17
+</span></span><span class="line"><span class="cl">...
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">To start using your cluster, you need to run the following as a regular user:
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  mkdir -p <span class="nv">$HOME</span>/.kube
+</span></span><span class="line"><span class="cl">  sudo cp -i /etc/kubernetes/admin.conf <span class="nv">$HOME</span>/.kube/config
+</span></span><span class="line"><span class="cl">  sudo chown <span class="k">$(</span>id -u<span class="k">)</span>:<span class="k">$(</span>id -g<span class="k">)</span> <span class="nv">$HOME</span>/.kube/config
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Then you can join any number of worker nodes by running the following on each as root:
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">kubeadm join 10.10.0.2:6443 --token 8rgorl.4h52rlf8rau2jxq7 <span class="se">\
+</span></span></span><span class="line"><span class="cl">    --discovery-token-ca-cert-hash sha256:39fa02d151ad3d1ded96956060663ca893ece4cc0e1212b58ae1c417afd30c1d
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>Copy the <code>admin.conf</code> file to your home directory as shown in the output above. Make a note of the token and the certificate hash displayed by the above command. We will need those to make the other virtual machines join the cluster. But before we do that, let&rsquo;s install our CNI.</p>
 <p>We will download the manifest file from the official website of calico and then make changes to it in order to include our new network settings.</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
-<pre class="chroma"><code><span class="lnt">1
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre class="chroma"><code class="language-bash" data-lang="bash">&lt;user&gt;@k8smaster~$ wget https://docs.projectcalico.org/v3.14/manifests/calico.yaml
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">&lt;user&gt;@k8smaster~$ wget https://docs.projectcalico.org/v3.14/manifests/calico.yaml
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>Modify the value of <code>CALICO_IPV4POOL_CIDR</code> to <code>10.10.128.1/17</code>. Once done save the file and apply the manifest.</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
-<pre class="chroma"><code><span class="lnt"> 1
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
 </span><span class="lnt"> 2
 </span><span class="lnt"> 3
 </span><span class="lnt"> 4
@@ -370,44 +370,44 @@ kubeadm join 10.10.0.2:6443 --token 8rgorl.4h52rlf8rau2jxq7 <span class="se">\
 </span><span class="lnt">14
 </span></code></pre></td>
 <td class="lntd">
-<pre class="chroma"><code class="language-bash" data-lang="bash">&lt;user&gt;@k8smaster~$ kubectl apply -f calico.yaml
-
-<span class="c1"># verify that the calico nodes are up and running</span>
-&lt;user&gt;@k8smaster~$ kubectl get pods -n kube-system
-NAME                                       READY   STATUS    RESTARTS   AGE
-calico-kube-controllers-76d4774d89-fn5pr   1/1     Running   <span class="m">0</span>          3m2s
-calico-node-z8bs5                          1/1     Running   <span class="m">0</span>          3m2s
-coredns-66bff467f8-ckq26                   1/1     Running   <span class="m">0</span>          25m
-coredns-66bff467f8-k8r2b                   1/1     Running   <span class="m">0</span>          25m
-etcd-k8smaster                             1/1     Running   <span class="m">0</span>          26m
-kube-apiserver-k8smaster                   1/1     Running   <span class="m">0</span>          26m
-kube-controller-manager-k8smaster          1/1     Running   <span class="m">0</span>          26m
-kube-proxy-8bvfz                           1/1     Running   <span class="m">0</span>          25m
-kube-scheduler-k8smaster                   1/1     Running   <span class="m">0</span>          26m
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">&lt;user&gt;@k8smaster~$ kubectl apply -f calico.yaml
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># verify that the calico nodes are up and running</span>
+</span></span><span class="line"><span class="cl">&lt;user&gt;@k8smaster~$ kubectl get pods -n kube-system
+</span></span><span class="line"><span class="cl">NAME                                       READY   STATUS    RESTARTS   AGE
+</span></span><span class="line"><span class="cl">calico-kube-controllers-76d4774d89-fn5pr   1/1     Running   <span class="m">0</span>          3m2s
+</span></span><span class="line"><span class="cl">calico-node-z8bs5                          1/1     Running   <span class="m">0</span>          3m2s
+</span></span><span class="line"><span class="cl">coredns-66bff467f8-ckq26                   1/1     Running   <span class="m">0</span>          25m
+</span></span><span class="line"><span class="cl">coredns-66bff467f8-k8r2b                   1/1     Running   <span class="m">0</span>          25m
+</span></span><span class="line"><span class="cl">etcd-k8smaster                             1/1     Running   <span class="m">0</span>          26m
+</span></span><span class="line"><span class="cl">kube-apiserver-k8smaster                   1/1     Running   <span class="m">0</span>          26m
+</span></span><span class="line"><span class="cl">kube-controller-manager-k8smaster          1/1     Running   <span class="m">0</span>          26m
+</span></span><span class="line"><span class="cl">kube-proxy-8bvfz                           1/1     Running   <span class="m">0</span>          25m
+</span></span><span class="line"><span class="cl">kube-scheduler-k8smaster                   1/1     Running   <span class="m">0</span>          26m
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>You can now switch to the other two virtual machines and run the following command to join the cluster. (Turn off swap in the other VMs if you have not done it already)</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
-<pre class="chroma"><code><span class="lnt">1
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span><span class="lnt">2
 </span><span class="lnt">3
 </span><span class="lnt">4
 </span><span class="lnt">5
 </span></code></pre></td>
 <td class="lntd">
-<pre class="chroma"><code class="language-bash" data-lang="bash"><span class="c1"># join the cluster from node 1</span>
-&lt;user&gt;@k8snode1~$ sudo kubeadm join 10.10.0.2:6443 --token &lt;token&gt;  --discovery-token-ca-cert-hash sha256:&lt;hash&gt;
-
-<span class="c1"># join the cluster from node 2</span>
-&lt;user&gt;@k8snode2~$ sudo kubeadm join 10.10.0.2:6443 --token &lt;token&gt;  --discovery-token-ca-cert-hash sha256:&lt;hash&gt;
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># join the cluster from node 1</span>
+</span></span><span class="line"><span class="cl">&lt;user&gt;@k8snode1~$ sudo kubeadm join 10.10.0.2:6443 --token &lt;token&gt;  --discovery-token-ca-cert-hash sha256:&lt;hash&gt;
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># join the cluster from node 2</span>
+</span></span><span class="line"><span class="cl">&lt;user&gt;@k8snode2~$ sudo kubeadm join 10.10.0.2:6443 --token &lt;token&gt;  --discovery-token-ca-cert-hash sha256:&lt;hash&gt;
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h3 id="making-our-first-deployment">Making our first deployment</h3>
 <p>Now we are ready to make our first deployment on our cluster.</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
-<pre class="chroma"><code><span class="lnt">1
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span><span class="lnt">2
 </span><span class="lnt">3
 </span><span class="lnt">4
@@ -416,14 +416,14 @@ kube-scheduler-k8smaster                   1/1     Running   <span class="m">0</
 </span><span class="lnt">7
 </span></code></pre></td>
 <td class="lntd">
-<pre class="chroma"><code class="language-bash" data-lang="bash">&lt;user&gt;@k8smaster~$ kubectl apply -f https://raw.githubusercontent.com/kubernetes/website/master/content/en/examples/controllers/nginx-deployment.yaml
-
-&lt;user&gt;@k8smaster~$ kubectl get pods -o wide
-NAME                                READY   STATUS    RESTARTS   AGE   IP              NODE       NOMINATED NODE   READINESS GATES
-nginx-deployment-6b474476c4-7z47l   1/1     Running   <span class="m">0</span>          60s   10.10.181.2     k8snode2   &lt;none&gt;           &lt;none&gt;
-nginx-deployment-6b474476c4-ddgwc   1/1     Running   <span class="m">0</span>          60s   10.10.130.129   k8snode1   &lt;none&gt;           &lt;none&gt;
-nginx-deployment-6b474476c4-r7hn2   1/1     Running   <span class="m">0</span>          60s   10.10.181.1     k8snode2   &lt;none&gt;           &lt;none&gt;
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">&lt;user&gt;@k8smaster~$ kubectl apply -f https://raw.githubusercontent.com/kubernetes/website/master/content/en/examples/controllers/nginx-deployment.yaml
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">&lt;user&gt;@k8smaster~$ kubectl get pods -o wide
+</span></span><span class="line"><span class="cl">NAME                                READY   STATUS    RESTARTS   AGE   IP              NODE       NOMINATED NODE   READINESS GATES
+</span></span><span class="line"><span class="cl">nginx-deployment-6b474476c4-7z47l   1/1     Running   <span class="m">0</span>          60s   10.10.181.2     k8snode2   &lt;none&gt;           &lt;none&gt;
+</span></span><span class="line"><span class="cl">nginx-deployment-6b474476c4-ddgwc   1/1     Running   <span class="m">0</span>          60s   10.10.130.129   k8snode1   &lt;none&gt;           &lt;none&gt;
+</span></span><span class="line"><span class="cl">nginx-deployment-6b474476c4-r7hn2   1/1     Running   <span class="m">0</span>          60s   10.10.181.1     k8snode2   &lt;none&gt;           &lt;none&gt;
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>And that&rsquo;s it. You have successfully deployed your first application on a Kubernetes cluster that you created from scratch.</p>
 <p>That concludes the tutorial. I plan to write more blog posts on Kubernetes and other container orchestration tools as I progress on this journey.</p>
@@ -437,7 +437,7 @@ nginx-deployment-6b474476c4-r7hn2   1/1     Running   <span class="m">0</span>  
 
     </footer>
     
-<script src="/js/app.min.a34612972aec8bdaddec9d49fc714c354091a663f58a96a2d9e1112b98e0345856570c1202e3ba23de852276b5d7fd01b5b575ac2e1356d95453bd466a09c69e.js" integrity="sha512-o0YSlyrsi9rd7J1J/HFMNUCRpmP1ipai2eERK5jgNFhWVwwSAuO6I96FIna11/0BtbV1rC4TVtlUU71GagnGng=="></script>
+<script src="/js/app.min.576df5a62bed94f4bb25fd55888ba09a1f112e520b7f5752116647db9201c5908b126012bf01481692d01a23854af0609ae502133d7c90596b75a24c52ffb6d8.js" integrity="sha512-V231pivtlPS7Jf1ViIugmh8RLlILf1dSEWZH25IBxZCLEmASvwFIFpLQGiOFSvBgmuUCEz18kFlrdaJMUv&#43;22A=="></script>
 
 </body>
 </html>

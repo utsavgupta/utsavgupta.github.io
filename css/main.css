@@ -5,12 +5,12 @@
 }
 
 :root {
-    --secondary-font: 'Merriweather', sans-serif;
-    --primary-font: 'Source Sans 3', serif;
-    --color-background: white;
-    --color-text: black;
-    --color-emph-1: #5452BB;
-    --color-emph-2: #C680C3;
+    --secondary-font: 'Plus Jakarta Sans', sans-serif;
+    --primary-font: 'Literata', serif;
+    --color-background: #FBF6E6;
+    --color-text: #25291F;
+    --color-emph-1: #0F6B5C;
+    --color-emph-2: #B7791F;
 }
 
 
@@ -142,8 +142,8 @@ div.nav-logo {
     background-image: url("https://utsavgupta.in/img/nav-logo-light.svg");
     background-position: center;
     background-size: contain;
-    width: 64px;
-    height: 64px;
+    width: 70px;
+    height: 70px;
 }
 
 article.post-preview:not(:first-child) {
@@ -385,10 +385,10 @@ div.pager {
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --color-background: #040d21;
-        --color-text: #fff;
-        --color-emph-1: #00C9FF;
-        --color-emph-2: #92FE9D;
+        --color-background: #06231F;
+        --color-text: #EDE8D3;
+        --color-emph-1: #5FD3B3;
+        --color-emph-2: #F2D98A;
     }
 
     div.nav-logo {
@@ -408,8 +408,8 @@ div.pager {
     }
 
     div.nav-logo {
-        width: 48px;
-        height: 48px;
+        width: 52px;
+        height: 52px;
     }
 
     main {

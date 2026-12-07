@@ -1,56 +1,45 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Posts on Utsav Gupta</title>
-    <link>https://utsavgupta.in/posts/</link>
-    <description>Recent content in Posts on Utsav Gupta</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>en-us</language>
-    <lastBuildDate>Sun, 13 Mar 2022 00:00:00 +0000</lastBuildDate>
-    
-	<atom:link href="https://utsavgupta.in/posts/index.xml" rel="self" type="application/rss+xml" />
-    
-    
-    <item>
-      <title>Lessons learnt from replaying ELB logs at scale</title>
-      <link>https://utsavgupta.in/blog/lessons-learnt-from-replaying-elb-logs-at-scale/</link>
-      <pubDate>Sun, 13 Mar 2022 00:00:00 +0000</pubDate>
-      
-      <guid>https://utsavgupta.in/blog/lessons-learnt-from-replaying-elb-logs-at-scale/</guid>
-      <description>As part of our exercise of porting a Kotlin application to Go, we wanted to test the port by mirroring production traffic to it in lower environments. Our applications are hosted on AWS, and initially the platform team had considered VPC mirroring to accomplish this goal. However, the option turned out to be infeasible for reasons unbeknownst to me.
-We resorted to replaying ELB log messages from one environment to another.</description>
-    </item>
-    
-    <item>
-      <title>Leader election</title>
-      <link>https://utsavgupta.in/blog/leader-election/</link>
-      <pubDate>Wed, 11 Nov 2020 00:00:00 +0000</pubDate>
-      
-      <guid>https://utsavgupta.in/blog/leader-election/</guid>
-      <description>Photo by Markus Spiske on Unsplash -- Recently all our services were replicated to multiple data centers on Google Cloud Platform. The REST API services scaled well without any code changes. However the batch jobs and their schedulers needed attention to ensure we avoid any kind of race conditions.
-Leader election is ubiquitous in today&amp;rsquo;s world of distributed computing. Knowingly or unknowingly we use a multitude of tools that make use of leader election to ensure systems run like clockwork.</description>
-    </item>
-    
-    <item>
-      <title>Installing a multinode Kubernetes cluster using kubeadm</title>
-      <link>https://utsavgupta.in/blog/installing-multinode-kubernetes-cluster-kubeadm/</link>
-      <pubDate>Wed, 29 Jul 2020 00:00:00 +0000</pubDate>
-      
-      <guid>https://utsavgupta.in/blog/installing-multinode-kubernetes-cluster-kubeadm/</guid>
-      <description>I have been playing around with Kubernetes in various settings for almost three years. Majority of it in production. Where the infrastructure was either setup and configured by experienced platform engineers, or it was hosted on Google as GKE clusters. My interaction with Kubernetes has been limited to mostly handling the deployments that I work on.
-Recently I decided to start learning Kubernetes at a greater depth. So what better place to start than installing and configuring a multi node cluster on my laptop?</description>
-    </item>
-    
-    <item>
-      <title>Unison: A Datastore migration library for Google Go</title>
-      <link>https://utsavgupta.in/blog/unison-datastore-migration-go/</link>
-      <pubDate>Tue, 17 Mar 2020 00:00:00 +0000</pubDate>
-      
-      <guid>https://utsavgupta.in/blog/unison-datastore-migration-go/</guid>
-      <description>Unison is a lightweight library that allows you to version and manage your Datastore migrations. In this blog article we will have a look at how you can install the Unison command line tool and get started migrating entities to Datastore.
-Note: At the time of writing this article the library was not compatible with Google Firestore.
-Before we begin, the article assumes that you have Google Go installed on your computer.</description>
-    </item>
-    
-  </channel>
+	<channel>
+		<title>Posts on Utsav Gupta</title>
+		<link>https://utsavgupta.in/posts/</link>
+		<description>Recent content in Posts on Utsav Gupta</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Sun, 13 Mar 2022 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://utsavgupta.in/posts/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Lessons learnt from replaying ELB logs at scale</title>
+				<link>https://utsavgupta.in/blog/lessons-learnt-from-replaying-elb-logs-at-scale/</link>
+				<pubDate>Sun, 13 Mar 2022 00:00:00 +0000</pubDate>
+				<guid>https://utsavgupta.in/blog/lessons-learnt-from-replaying-elb-logs-at-scale/</guid>
+				<description>&lt;p&gt;As part of our exercise of porting a Kotlin application to Go, we wanted to test the port by mirroring production traffic to it in lower environments. Our applications are hosted on AWS, and initially the platform team had considered VPC mirroring to accomplish this goal. However, the option turned out to be infeasible for reasons unbeknownst to me.&lt;/p&gt;&#xA;&lt;p&gt;We resorted to replaying ELB log messages from one environment to another. This is a fairly common activity and we hoped to find a repository for the same on Github.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Leader election</title>
+				<link>https://utsavgupta.in/blog/leader-election/</link>
+				<pubDate>Wed, 11 Nov 2020 00:00:00 +0000</pubDate>
+				<guid>https://utsavgupta.in/blog/leader-election/</guid>
+				<description>&lt;!-- &lt;p align=&#34;center&#34;&gt;&#xA;    &lt;img src=&#34;https://utsavgupta.in/img/leader-election.jpg&#34; class=&#34;banner&#34;&gt; &lt;br /&gt;&#xA;    &lt;span&gt;Photo by &lt;a href=&#34;https://unsplash.com/@markusspiske?utm_source=unsplash&amp;amp;utm_medium=referral&amp;amp;utm_content=creditCopyText&#34;&gt;Markus Spiske&lt;/a&gt; on &lt;a href=&#34;https://unsplash.com/s/photos/leader?utm_source=unsplash&amp;amp;utm_medium=referral&amp;amp;utm_content=creditCopyText&#34;&gt;Unsplash&lt;/a&gt;&lt;/span&gt;&#xA;&lt;/p&gt; --&gt;&#xA;&lt;p&gt;Recently all our services were replicated to multiple data centers on Google Cloud Platform. The REST API services scaled well without any code changes. However the batch jobs and their schedulers needed attention to ensure we avoid any kind of race conditions.&lt;/p&gt;&#xA;&lt;p&gt;Leader election is ubiquitous in today&amp;rsquo;s world of distributed computing. Knowingly or unknowingly we use a multitude of tools that make use of leader election to ensure systems run like clockwork.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Installing a multinode Kubernetes cluster using kubeadm</title>
+				<link>https://utsavgupta.in/blog/installing-multinode-kubernetes-cluster-kubeadm/</link>
+				<pubDate>Wed, 29 Jul 2020 00:00:00 +0000</pubDate>
+				<guid>https://utsavgupta.in/blog/installing-multinode-kubernetes-cluster-kubeadm/</guid>
+				<description>&lt;p&gt;I have been playing around with Kubernetes in various settings for almost three years. Majority of it in production. Where the infrastructure was either setup and configured by experienced platform engineers, or it was hosted on Google as GKE clusters. My interaction with Kubernetes has been limited to mostly handling the deployments that I work on.&lt;/p&gt;&#xA;&lt;p&gt;Recently I decided to start learning Kubernetes at a greater depth. So what better place to start than installing and configuring a multi node cluster on my laptop? To be honest, it took me a few attempts to get things working. For that reason I decided to create this blog post documenting the process as a tutorial. If you too are curious about setting up a Kubernetes playground on your laptop or PC, read along.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Unison: A Datastore migration library for Google Go</title>
+				<link>https://utsavgupta.in/blog/unison-datastore-migration-go/</link>
+				<pubDate>Tue, 17 Mar 2020 00:00:00 +0000</pubDate>
+				<guid>https://utsavgupta.in/blog/unison-datastore-migration-go/</guid>
+				<description>&lt;p&gt;Unison is a lightweight library that allows you to version and manage your Datastore migrations. In this blog article we will have a look at how you can install the Unison command line tool and get started migrating entities to Datastore.&lt;/p&gt;&#xA;&lt;p&gt;&lt;em&gt;Note: At the time of writing this article the library was not compatible with Google Firestore.&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p&gt;&lt;em&gt;Before we begin, the article assumes that you have Google Go installed on your computer. In case you do not have it installed, &lt;a href=&#34;https://golang.org/dl/&#34;&gt;click here&lt;/a&gt; to grab an installer for your operating system.&lt;/em&gt;&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>
