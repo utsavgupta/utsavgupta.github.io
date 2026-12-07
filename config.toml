@@ -21,16 +21,16 @@ pygmentsUseClasses = true
 
 
 [params.colors.light]
-    text = "black"
-    background = "white"
-    primary = "#5452BB"
-    secondary = "#C680C3"
+    text = "#25291F"
+    background = "#FBF6E6"
+    primary = "#0F6B5C"
+    secondary = "#B7791F"
 
 [params.colors.dark]
-    text = "#fff"
-    background = "#040d21"
-    primary = "#00C9FF"
-    secondary = "#92FE9D"
+    text = "#EDE8D3"
+    background = "#06231F"
+    primary = "#5FD3B3"
+    secondary = "#F2D98A"
 
 [markup.goldmark.renderer] 
     unsafe= true
